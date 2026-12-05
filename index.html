@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UAT Traceability Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>UAT Traceability Tracker</h1>
+      <p class="sub" id="projectName"></p>
+    </div>
+    <div class="actions">
+      <button id="exportCsv">Export matrix (CSV)</button>
+      <button id="resetData" class="ghost">Reset sample data</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="cards" aria-label="Summary">
+      <div class="card"><span class="label">Requirement coverage</span><span class="value" id="mCoverage"></span></div>
+      <div class="card"><span class="label">Tests executed</span><span class="value" id="mExecuted"></span></div>
+      <div class="card"><span class="label">Pass rate</span><span class="value" id="mPass"></span></div>
+      <div class="card" id="readyCard"><span class="label">Go-live readiness</span><span class="value" id="mReady"></span></div>
+    </section>
+    <ul id="readyReasons" class="reasons"></ul>
+
+    <section>
+      <h2>Traceability matrix</h2>
+      <div class="table-wrap">
+        <table id="matrix">
+          <thead><tr><th>Req</th><th>Requirement</th><th>Priority</th><th>Linked tests</th><th>State</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="row-between">
+        <h2>Test cases</h2>
+        <label>Filter
+          <select id="statusFilter"><option value="">All statuses</option></select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table id="tests">
+          <thead><tr><th>ID</th><th>Req</th><th>Test</th><th>Tester</th><th>Status</th><th>Notes</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="forms">
+      <form id="reqForm">
+        <h2>Add requirement</h2>
+        <input name="title" placeholder="Requirement statement" required>
+        <select name="priority"></select>
+        <button type="submit">Add requirement</button>
+      </form>
+      <form id="testForm">
+        <h2>Add test case</h2>
+        <select name="requirementId" required></select>
+        <input name="title" placeholder="What the test checks" required>
+        <input name="tester" placeholder="Tester">
+        <button type="submit">Add test case</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>Data is stored only in your browser (localStorage). Sample data is fictional.</footer>
+
+  <script src="logic.js"></script>
+  <script src="sample-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
